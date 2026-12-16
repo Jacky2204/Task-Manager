@@ -5,46 +5,64 @@ import { AuthProvider, useAuth } from "./context/AuthContext";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Home from "./pages/Home";
-
-function Dashboard() {
-  const { user, logout } = useAuth();
-
-  return (
-    <div>
-      <h1>Welcome, {user?.name}</h1>
-      <p>Role: {user?.role}</p>
-
-      <button onClick={logout}>Logout</button>
-    </div>
-  );
-}
+import Dashboard from "./pages/Dashboard";
+import Profile from "./pages/Profile";
+import Taskform from "./pages/TaskForm";
+import Tasks from "./pages/Tasks";
+import Search from "./pages/Search";
 
 function AppRoutes() {
   const { isAuthenticated } = useAuth();
 
   return (
     <Routes>
+      {/* Home */}
       <Route path="/" element={<Home />} />
-      
-      <Route
-        path="/dashboard"
-        element={<Navigate to={isAuthenticated ? "/dashboard" : "/login"} />}
-      />
 
+      {/* Login */}
       <Route
         path="/login"
         element={isAuthenticated ? <Navigate to="/dashboard" /> : <Login />}
       />
 
+      {/* Register */}
       <Route
         path="/register"
         element={isAuthenticated ? <Navigate to="/dashboard" /> : <Register />}
       />
 
+      {/* Dashboard */}
       <Route
         path="/dashboard"
-        element={isAuthenticated ? <Dashboard /> : <Navigate to="/login" />}
+        element={isAuthenticated ? <Dashboard /> : <Navigate to="/" />}
       />
+
+      {/* Tasks */}
+      <Route
+        path="/task"
+        element={isAuthenticated ? <Tasks /> : <Navigate to="/" />}
+      />
+
+      {/* TaskForm */}
+      <Route
+        path="/taskform"
+        element={isAuthenticated ? <Taskform /> : <Navigate to="/" />}
+      />
+
+      {/* Search */}
+      <Route
+        path="/search"
+        element={isAuthenticated ? <Search /> : <Navigate to="/" />}
+      />
+
+      {/* Profile */}
+      <Route
+        path="/profile"
+        element={isAuthenticated ? <Profile /> : <Navigate to="/" />}
+      />
+
+      {/* Invalid routes */}
+      {/* <Route path="*" element={<Navigate to="/" replace />} /> */}
     </Routes>
   );
 }

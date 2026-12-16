@@ -22,6 +22,7 @@ export const AuthProvider = ({ children }) => {
       email,
       password,
     });
+    console.log("Login successfully");
 
     const { token, user } = response.data;
 
@@ -51,8 +52,9 @@ export const AuthProvider = ({ children }) => {
   const logout = async () => {
     try {
       await api.post("/logout");
+      console.log("Log out successfully")
     } finally {
-      // Clear local authentication data
+      // Clear local authentication data 
       localStorage.removeItem("token");
       localStorage.removeItem("user");
 

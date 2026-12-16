@@ -25,7 +25,6 @@ function Register() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     setError("");
 
     if (formData.password !== formData.password_confirmation) {
@@ -56,59 +55,129 @@ function Register() {
   };
 
   return (
-    <div className="auth-container">
-      <form className="auth-form" onSubmit={handleSubmit}>
-        <h1>Create Account</h1>
-        <p>Register for Task Management System</p>
+    <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden  px-4 py-10 sm:px-6">
+      {/* Register Form */}
+      <form
+        onSubmit={handleSubmit}
+        className="relative z-10 my-auto w-full max-w-md rounded-2xl border border-white/30 bg-white/75 p-6 shadow-2xl backdrop-blur-xl sm:p-8 md:p-10"
+      >
+        <h1 className="text-center text-3xl font-bold tracking-tight text-[var(--text-heading)] sm:text-4xl">
+          Create Account
+        </h1>
 
-        {error && <p className="error-message">{error}</p>}
+        <p className="py-3 text-center text-sm text-[var(--text-muted)] sm:text-base">
+          Register for Task Management System
+        </p>
 
-        <label>Name</label>
-        <input
-          type="text"
-          name="name"
-          value={formData.name}
-          onChange={handleChange}
-          placeholder="Enter your name"
-          required
-        />
+        {error && (
+          <p
+            role="alert"
+            className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-[var(--danger)]"
+          >
+            {error}
+          </p>
+        )}
 
-        <label>Email</label>
-        <input
-          type="email"
-          name="email"
-          value={formData.email}
-          onChange={handleChange}
-          placeholder="Enter your email"
-          required
-        />
+        <div className="flex flex-col gap-2">
+          {/* Name */}
+          <label
+            htmlFor="name"
+            className="font-semibold text-[var(--text-body)]"
+          >
+            Name
+          </label>
 
-        <label>Password</label>
-        <input
-          type="password"
-          name="password"
-          value={formData.password}
-          onChange={handleChange}
-          placeholder="Enter password"
-          required
-        />
+          <input
+            id="name"
+            type="text"
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
+            placeholder="Enter your name"
+            autoComplete="name"
+            className="w-full rounded-lg border border-[var(--border)] bg-white/80 px-3 py-3 text-sm text-[var(--text-body)] outline-none transition placeholder:text-[var(--text-muted)] focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary-light)] sm:text-base"
+            required
+          />
 
-        <label>Confirm Password</label>
-        <input
-          type="password"
-          name="password_confirmation"
-          value={formData.password_confirmation}
-          onChange={handleChange}
-          placeholder="Confirm password"
-          required
-        />
+          {/* Email */}
+          <label
+            htmlFor="email"
+            className="mt-3 font-semibold text-[var(--text-body)]"
+          >
+            Email
+          </label>
 
-        <button type="submit" disabled={loading}>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            placeholder="Enter your email"
+            autoComplete="email"
+            className="w-full rounded-lg border border-[var(--border)] bg-white/80 px-3 py-3 text-sm text-[var(--text-body)] outline-none transition placeholder:text-[var(--text-muted)] focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary-light)] sm:text-base"
+            required
+          />
+
+          {/* Password */}
+          <label
+            htmlFor="password"
+            className="mt-3 font-semibold text-[var(--text-body)]"
+          >
+            Password
+          </label>
+
+          <input
+            id="password"
+            type="password"
+            name="password"
+            value={formData.password}
+            onChange={handleChange}
+            placeholder="Enter password"
+            autoComplete="new-password"
+            className="w-full rounded-lg border border-[var(--border)] bg-white/80 px-3 py-3 text-sm text-[var(--text-body)] outline-none transition placeholder:text-[var(--text-muted)] focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary-light)] sm:text-base"
+            required
+          />
+
+          {/* Confirm Password */}
+          <label
+            htmlFor="password_confirmation"
+            className="mt-3 font-semibold text-[var(--text-body)]"
+          >
+            Confirm Password
+          </label>
+
+          <input
+            id="password_confirmation"
+            type="password"
+            name="password_confirmation"
+            value={formData.password_confirmation}
+            onChange={handleChange}
+            placeholder="Confirm password"
+            autoComplete="new-password"
+            className="w-full rounded-lg border border-[var(--border)] bg-white/80 px-3 py-3 text-sm text-[var(--text-body)] outline-none transition placeholder:text-[var(--text-muted)] focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary-light)] sm:text-base"
+            required
+          />
+        </div>
+
+        {/* Register Button */}
+        <button
+          type="submit"
+          disabled={loading}
+          className="mt-7 w-full rounded-lg bg-[var(--primary)] px-6 py-3 font-semibold text-white shadow-md transition-all duration-200 cursor-pointer hover:bg-[var(--primary-hover)] "
+        >
           {loading ? "Registering..." : "Register"}
         </button>
 
-        <p>
-          Already have an account? <Link to="/login">Login</Link>
+        {/* Login Link */}
+        <p className="mt-6 text-center text-sm text-[var(--text-body)] sm:text-base">
+          Already have an account?{" "}
+          <Link
+            to="/login"
+            className="font-semibold text-[var(--primary)] hover:text-[var(--primary-hover)] hover:underline"
+          >
+            Login
+          </Link>
         </p>
       </form>
     </div>

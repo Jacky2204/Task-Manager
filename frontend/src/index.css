@@ -1,5 +1,37 @@
 @import "tailwindcss";
 
+:root {
+    /* Primary */
+    --primary: #059669;
+    --primary-hover: #047857;
+    --primary-active: #065f46;
+    --primary-light: #ecfdf5;
+
+    /* Sidebar */
+    --sidebar-bg: #064e3b;
+    --sidebactivear-: #059669;
+    --sidebar-text: #ffffff;
+
+    /* Background */
+    --bg-main: #f8fafc;
+    --bg-card: #ffffff;
+
+    /* Typography */
+    --btn-text: #ffffff;
+    --text-heading: #0f172a;
+    --text-body: #334155;
+    --text-muted: #64748b;
+
+    /* Borders */
+    --border: #e2e8f0;
+
+    /* Status */
+    --success: #16a34a;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --info: #2563eb;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -7,10 +39,9 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #f3f4f6;
 }
 
-.auth-container {
+/* .auth-container {
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -56,4 +87,4 @@ body {
 
 .error-message {
     color: #dc2626;
-}
+} */
