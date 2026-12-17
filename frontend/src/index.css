@@ -9,7 +9,7 @@
 
     /* Sidebar */
     --sidebar-bg: #064e3b;
-    --sidebactivear-: #059669;
+    --sidebar-active: #059669;
     --sidebar-text: #ffffff;
 
     /* Background */
@@ -23,10 +23,10 @@
     --text-muted: #64748b;
 
     /* Borders */
-    --border: #e2e8f0;
+    --border: #f2f5fa;
 
     /* Status */
-    --success: #16a34a;
+    --success: #22da65;
     --warning: #d97706;
     --danger: #dc2626;
     --info: #2563eb;
